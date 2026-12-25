@@ -2,6 +2,8 @@
 
 **[Играть в браузере](https://karenpetrovich.github.io/nebo-na-privyazi/)** · [Скачать игру для запуска без интернета](https://github.com/KarenPetrovich/nebo-na-privyazi/releases/latest/download/Nebo-na-privyazi.html)
 
+[Как устроена анимация игры](https://karenpetrovich.github.io/nebo-na-privyazi/story/) — интерактивная презентация. Поверни 3D-модель механика, рассмотри удар по кадрам и проследи за движением хвоста дракона.
+
 Воздушный поезд тащит кита на трёх тросах. Механику предстоит пройти двадцать вагонов, одолеть Владыку грозы и освободить кита.
 
 ![Встреча с огненной рыбой на крыше поезда](preview.png)
