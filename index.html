@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Небо на привязи</title>
+<meta name="description" content="Пробеги по крышам воздушного поезда, одолей Владыку грозы и освободи кита. Браузерная игра для ПК с клавиатурой.">
+<meta name="theme-color" content="#071b30">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Небо на привязи">
+<meta property="og:description" content="Двадцать вагонов, три троса и один огромный кит. Сыграй в браузере на ПК с клавиатурой.">
+<meta property="og:url" content="https://karenpetrovich.github.io/nebo-na-privyazi/">
+<meta property="og:image" content="https://karenpetrovich.github.io/nebo-na-privyazi/preview.png">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta property="og:image:alt" content="Механик и огненная рыба на крыше воздушного поезда">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b30}
+body{display:grid;place-items:center;color:#fff4d6;font:700 20px system-ui}
+canvas{display:block;width:min(100vw,177.7777778vh);height:min(56.25vw,100vh);image-rendering:pixelated;outline:none;user-select:none}
+#wait{position:absolute;text-align:center;max-width:90%}
+</style>
+</head>
+<body>
+<canvas id="scene" width="640" height="360" tabindex="0" aria-label="Небо на привязи. WASD — движение, E — клинок, F — подсечка, R — разряд, Q — отражение, Shift — подкат, T — лебёдка."></canvas>
+<div id="wait">Готовим состав к отправлению…</div>
+<script src="audio/sounds.js"></script>
+<script src="core.js"></script>
+<script src="sound.js"></script>
+<script src="frames.js"></script>
+<script src="fauna.js"></script>
+<script src="combat.js"></script>
+<script src="journey.js"></script>
+<script src="mechanic.js"></script>
+<script src="predators.js"></script>
+<script src="world.js"></script>
+<script src="interface.js"></script>
+<script src="game.js"></script>
+</body></html>
