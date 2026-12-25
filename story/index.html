@@ -199,6 +199,11 @@ button:focus-visible{outline-offset:-2px}
 #making .explain p+p{margin-top:13px}
 #making .explain p strong{color:var(--ice)}
 .model-view{min-width:0}
+.stages{display:grid;grid-template-columns:2fr 1fr;text-align:center;font:600 clamp(14px,1.1vw,16px)/1.25 "Segoe UI",sans-serif;color:var(--ice)}
+.stages span{padding:10px 4px;background:#102732;border-bottom:1px solid #29505a}
+.stages span:last-child{background:#2b241c;color:#ffbe59;border-color:#644627}
+#making figure:last-child figcaption,#making .explain .in-game strong{color:#ffbe59}
+@media(max-width:520px){.stages{font-size:12px;align-items:stretch}.stages span{display:grid;place-items:center;padding:7px 4px}}
 .model-view .hint{font:500 15px/1.45 "Segoe UI",sans-serif;color:#b5c9db;margin-top:12px;text-wrap:pretty}
 .camera{padding-left:20px}
 .model-answer{grid-column:1/-1;display:grid;grid-template-columns:32fr 60fr;gap:12px 7%;border-top:1px solid var(--line);padding-top:30px}
@@ -231,16 +236,17 @@ button:focus-visible{outline-offset:-2px}
    <div class="explain">
     <div class="eyebrow"><em>01</em> Механик</div>
     <h3>От скелета до спрайта</h3>
-    <p>Перед тобой три этапа создания одного и того же движения.</p>
-    <p><strong>Слева виден скелет.</strong> По точкам и линиям видно, как механик сгибает колени, двигает руками и наклоняет корпус.</p>
-    <p><strong>В центре движется 3D-модель.</strong> Вокруг скелета программа строит объёмную фигуру механика с лицом, волосами, курткой и ботинками.</p>
-    <p><strong>Справа ты видишь спрайт.</strong> Представь, что механика фотографируют сбоку в каждой позе. Каждый «снимок» превращают в пиксельную картинку для игры. Это и есть спрайт.</p>
+    <p>Посмотри, как механик делает шаг. Во всех трёх окошках ты видишь одно и то же движение.</p>
+    <p><strong>Скелетная анимация.</strong> Слева у механика скелет из точек и линий. Сгибаем ему колено, и объёмная фигурка в центре повторяет это движение.</p>
+    <p class="in-game">Представь, что мы фотографируем фигурку сбоку в каждой позе. Справа ты видишь один такой «снимок». Эту картинку называют <strong>спрайтом</strong>.</p>
+    <p class="in-game"><strong>Покадровая спрайтовая анимация.</strong> Если быстро перелистать блокнот с рисунками на полях, они оживут. Так же и в игре. Картинки сменяют друг друга, и ты видишь, как механик бежит.</p>
    </div>
    <div class="model-view">
     <div class="demo grid">
     <div class="choices" id="moves" role="group" aria-label="Движение механика">
      <button data-key="run" aria-pressed="true">Бег</button><button data-key="turn" aria-pressed="false">Разворот</button><button data-key="slide" aria-pressed="false">Подкат</button>
     </div>
+    <div class="stages"><span>Как создавали движение</span><span>Что видит игрок</span></div>
     <div class="trio">
      <figure><canvas id="rig" width="360" height="384" role="img" aria-label="Положение суставов"></canvas><figcaption>Скелет</figcaption></figure>
      <figure><canvas id="volume" width="360" height="384" role="img" aria-label="Трёхмерная модель с поворотом камеры"></canvas><figcaption>3D-модель</figcaption></figure>
@@ -249,12 +255,12 @@ button:focus-visible{outline-offset:-2px}
     <div class="transport"><button class="play" id="pModel"><span></span></button><label for="poseFrame">Кадр</label><input id="poseFrame" type="range" min="1" max="40" value="7"><output id="poseNumber" for="poseFrame">07 / 40</output></div>
     <div class="transport camera"><label for="view">Поворот<span> 3D-модели</span></label><input id="view" aria-label="Поворот 3D-модели" type="range" min="-180" max="180" value="0"><output id="deg" for="view">0°</output><button class="reset" id="resetView">Сбросить</button></div>
     </div>
-    <p class="hint">Выбери кадр первым ползунком и поверни модель вторым. Справа останется тот же снимок, который видит игрок.</p>
+    <p class="hint">Медленно двигай ползунок «Кадр» и следи за коленом. Затем поверни модель вторым ползунком. Картинка справа останется прежней.</p>
    </div>
    <div class="model-answer">
     <h4>А в самой игре есть 3D-модели?</h4>
-    <p><strong>Нет. В игре механик и враги двумерные.</strong> С помощью 3D-моделей мы заранее подготовили картинки для всех персонажей. На одного механика приходится <strong>1 191 кадр</strong>. Когда ты бежишь или атакуешь, игра показывает нужные кадры один за другим, как в мультфильме.</p>
-    <p>Такой способ называется <strong>предрендеренной спрайтовой анимацией</strong>. Здесь, в презентации, ты можешь покрутить ту самую 3D-модель, с которой всё начиналось.</p>
+    <p><strong>Нет. В игре механик и враги двумерные.</strong> Объёмную модель, которую ты можешь повернуть здесь, мы использовали при создании игры. Для одного только механика мы подготовили <strong>1 191 кадр</strong>.</p>
+    <p>Такой способ ещё называют <strong>предрендеренной спрайтовой анимацией</strong>. «Предрендеренная» значит, что все картинки мы сделали заранее, ещё до запуска игры.</p>
    </div>
   </section>
   <section class="scene" id="stride">
